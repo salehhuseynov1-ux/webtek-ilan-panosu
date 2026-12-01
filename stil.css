@@ -186,3 +186,23 @@ footer {
   margin-top: auto;
   align-self: flex-start;
 }
+.kontroller {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.kontroller > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+input[type="search"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  border: 1px solid var(--kenar);
+  border-radius: 0.4rem;
+  background-color: #ffffff;
+}

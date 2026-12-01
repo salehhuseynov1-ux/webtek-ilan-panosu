@@ -43,14 +43,31 @@ function ciz(liste) {
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
+// Seçili alan ve arama metnine göre ilanları süzüp ekrana çizer.
+function suz() {
+  const seciliAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
 
+  const suzulen = ilanlar.filter((ilan) => {
+    const alanUygun = !seciliAlan || ilan.alan === seciliAlan;
+    const metinUygun =
+      !aranan ||
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan);
+    return alanUygun && metinUygun;
+  });
+
+  ciz(suzulen);
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
 
-        // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
+       
     if (!yanit.ok) {
       throw new Error("HTTP " + yanit.status);
     }
