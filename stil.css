@@ -1,0 +1,153 @@
+:root {
+  --ton: 191;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 65% 26%);
+  --ana-acik: hsl(var(--ton) 55% 94%);
+  --arka-plan: hsl(var(--ton) 25% 98%);
+  --yuzey: #ffffff;
+  --metin: #1e2428;
+  --metin-soluk: #526068;
+  --kenar: hsl(var(--ton) 25% 84%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background-color: var(--arka-plan);
+}
+
+header {
+  background-color: var(--ana);
+  color: #ffffff;
+  padding: 1.25rem 1.5rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+section {
+  background-color: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-radius: 0.6rem;
+  padding: 1.25rem;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--ana);
+}
+
+a {
+  color: var(--ana);
+}
+
+#basvuru {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+}
+
+#basvuru > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+#basvuru > div:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  border: 1px solid var(--kenar);
+  border-radius: 0.4rem;
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--ana);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.45rem;
+  background-color: var(--ana);
+  color: #ffffff;
+  cursor: pointer;
+  justify-self: start;
+}
+
+button:hover {
+  background-color: var(--ana-koyu);
+}
+
+#durum,
+#basvuru-ileti {
+  color: var(--metin-soluk);
+  font-weight: 600;
+}
+
+#basvuru-ileti:not(:empty) {
+  padding: 0.6rem 0.85rem;
+  background-color: var(--ana-acik);
+  color: var(--ana-koyu);
+  border-radius: 0.4rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1.25rem;
+  color: var(--metin-soluk);
+  font-size: 0.9rem;
+}
