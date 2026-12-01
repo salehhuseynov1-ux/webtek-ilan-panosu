@@ -151,3 +151,38 @@ footer {
   color: var(--metin-soluk);
   font-size: 0.9rem;
 }
+
+#ilanlar {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.kart {
+  background-color: var(--arka-plan);
+  border: 1px solid var(--kenar);
+  border-radius: 0.55rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.kart h3 {
+  margin: 0;
+  color: var(--ana);
+  font-size: 1.08rem;
+}
+
+.kart p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.kart .basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}
