@@ -7,6 +7,28 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+const DEPO_ANAHTARI = "basvuracaklarim";
+
+function listeyiOku() {
+  try {
+    const ham = localStorage.getItem(DEPO_ANAHTARI);
+    const veri = ham ? JSON.parse(ham) : [];
+    return Array.isArray(veri) ? veri.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+let basvuracaklarim = listeyiOku();
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(basvuracaklarim));
+  sayaciGuncelle();
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -32,8 +54,13 @@ function kart(ilan) {
 
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
+  const listede = basvuracaklarim.includes(ilan.id);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = listede ? "basvur ekli" : "basvur";
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
 
-  li.append(baslik, firma, bilgi, aciklama);
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -62,6 +89,24 @@ function suz() {
 
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const kartOgesi = dugme.closest(".kart");
+  const id = Number(kartOgesi.dataset.id);
+
+  const eklendi = !basvuracaklarim.includes(id);
+  if (eklendi) {
+    basvuracaklarim.push(id);
+  } else {
+    basvuracaklarim = basvuracaklarim.filter((kayitId) => kayitId !== id);
+  }
+
+  dugme.textContent = eklendi ? "Listemden çıkar" : "Listeme ekle";
+  dugme.classList.toggle("ekli", eklendi);
+  listeyiKaydet();
+});
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -84,4 +129,6 @@ async function baslat() {
   }
 }
 
+
+sayaciGuncelle();
 baslat();
